@@ -12,6 +12,7 @@ Canadian wind farms from public records: names, tower positions, turbine models 
 ## Sources
 - [Canadian Wind Turbine Database](https://open.canada.ca/data/en/dataset/79fdad93-9025-49ad-ba16-c26d718cc070), Natural Resources Canada. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
 - Madawaska: planned positions and site roads from the project maps dated November 2025 in Quebec's public environmental assessment register, file 3211-12-252. Road names from the National Road Network (Open Government Licence – Canada).
+- Des Neiges - Secteur Sud: planned positions from the developer's December 2024 table in the same register, file 3211-12-242, approved in March 2025. The make and model are not public, so it only says 7 MW, with the 118 m tower height from the same file.
 
 Only publicly recorded information goes in. Please don't send anything from a confidential site map.
 
