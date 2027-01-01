@@ -38,3 +38,30 @@ python3 -I tools/make_sites.py - Wind_Turbine_Database_en.xlsx tools/new_sites.j
 python3 -I tools/check.py new.tsv sites-v1.tsv
 ```
 Sites that aren't in the national database yet go in `tools/new_sites.json`.
+
+## Roads and satellite pictures: extras-v1.tsv and roads-v1/
+
+The app (2.22 and later) reads `extras-v1.tsv` right after `sites-v1.tsv`. It only lists sites that aren't built into the app yet, or whose roads were rebuilt.
+
+First line: `extras`, `1`, and how many lines follow. After that, tab separated:
+
+- `road`, Name/Region, centre latitude, centre longitude, file in `roads-v1/` (without `.bin`), bytes, sha256
+- `sky`, Name/Region, picture path, UTM zone, left, top, day, megabytes
+
+The app skips a line it can't read and keeps the rest. It keeps a road file only if its checksum is right. If a file is missing or doesn't match, it tries again at the next check. If the first line's count is wrong, it treats the file as cut off and keeps what it had.
+
+To add a site, after it is in `sites-v1.tsv`:
+
+    pip install pyarrow numpy shapely pyproj
+    python3 tools/extras/make_extras.py . "Name/Region"
+    python3 tools/extras/make_extras.py . --check
+
+Publish `extras-v1.tsv` and `roads-v1/` in one commit. Every road file's name ends in part of its checksum, so an old copy can't be mistaken for a new one.
+
+### Sources and licence
+
+`roads-v1/` is made from OpenStreetMap data, by way of the Overture Maps transportation and base themes. © OpenStreetMap contributors, Overture Maps Foundation. It is available under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). This is separate from the government and public-record data in `sites-v1.tsv`.
+
+The satellite pictures are not stored here. The `sky` lines point to Copernicus Sentinel-2 pictures in a public store.
+
+The roads come from a public map. Nobody has checked them on site.
